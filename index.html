@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tracklytics — Advanced Personal Productivity Platform">
+<meta name="theme-color" content="#0a0a0a">
+<title>Tracklytics — Personal Productivity Platform</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+
+<!-- PRELOADER -->
+<div id="preloader" class="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo">
+      <span class="preloader-bolt">⚡</span>
+      <div class="preloader-text">Tracklytics</div>
+    </div>
+    <div class="preloader-bar">
+      <div class="preloader-fill"></div>
+    </div>
+    <p class="preloader-sub">Loading your productivity data...</p>
+  </div>
+</div>
+
+<!-- MAIN APP WRAPPER -->
+<div id="app" class="app-hidden">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-logo" onclick="app.navigateTo('dashboard')">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Tracklytics</span>
+      <span class="logo-badge">PRO</span>
+    </div>
+
+    <div class="sidebar-search">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" placeholder="Search habits, tasks..." autocomplete="off">
+        <kbd class="search-kbd">/</kbd>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-section-label">OVERVIEW</div>
+      <button class="nav-btn active" data-sec="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+        <span class="nav-indicator"></span>
+      </button>
+
+      <div class="nav-section-label">TRACKING</div>
+      <button class="nav-btn" data-sec="habits">
+        <span class="nav-icon">🔄</span>
+        <span class="nav-label">Habits</span>
+        <span class="nav-badge" id="navHabitsBadge"></span>
+        <span class="nav-indicator"></span>
+      </button>
+      <button class="nav-btn" data-sec="tasks">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Tasks</span>
+        <span class="nav-badge" id="navTasksBadge"></span>
+        <span class="nav-indicator"></span>
+      </button>
+      <button class="nav-btn" data-sec="goals">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Goals</span>
+        <span class="nav-indicator"></span>
+      </button>
+
+      <div class="nav-section-label">ANALYSIS</div>
+      <button class="nav-btn" data-sec="analytics">
+        <span class="nav-icon">📈</span>
+        <span class="nav-label">Analytics</span>
+        <span class="nav-indicator"></span>
+      </button>
+      <button class="nav-btn" data-sec="reports">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">Reports</span>
+        <span class="nav-indicator"></span>
+      </button>
+      <button class="nav-btn" data-sec="insights">
+        <span class="nav-icon">💡</span>
+        <span class="nav-label">Insights</span>
+        <span class="nav-indicator"></span>
+      </button>
+
+      <div class="nav-section-label">OTHER</div>
+      <button class="nav-btn" data-sec="achievements">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">Achievements</span>
+        <span class="nav-indicator"></span>
+      </button>
+      <button class="nav-btn" data-sec="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+        <span class="nav-indicator"></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-info">
+        <div class="streak-mini">
+          <span class="streak-fire">🔥</span>
+          <span id="footerStreak">0</span>
+        </div>
+        <span class="footer-label">Best Streak</span>
+      </div>
+      <div class="sidebar-footer-actions">
+        <button id="themeToggle" class="theme-btn" title="Toggle Theme (T)">
+          <span class="theme-icon-dark">🌙</span>
+          <span class="theme-icon-light">☀️</span>
+        </button>
+        <span class="version-tag">v3.5</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="mainContent" class="main-content">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header id="topBar" class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggle" class="menu-toggle" title="Menu">
+          <span class="hamburger">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+        <div class="breadcrumb">
+          <span class="breadcrumb-home" onclick="app.navigateTo('dashboard')">🏠</span>
+          <span class="breadcrumb-sep">›</span>
+          <h1 id="sectionTitle" class="section-title">Dashboard</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-clock" id="clockDisplay">
+          <span class="clock-time"></span>
+          <span class="clock-date"></span>
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-productivity" id="todayProductivity" title="Today's productivity score">
+          <svg class="mini-ring" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--bg4)" stroke-width="3"/>
+            <circle id="miniRingFill" cx="18" cy="18" r="15.9" fill="none" stroke="var(--green)" stroke-width="3" stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 18 18)" class="mini-ring-fill"/>
+          </svg>
+          <span id="miniRingVal" class="mini-ring-val">0%</span>
+        </div>
+        <button class="quick-add-btn" id="quickAddBtn" title="Quick Add (Ctrl+N)">
+          <span class="qab-icon">＋</span>
+          <span class="qab-pulse"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE CONTENT -->
+    <div id="contentArea" class="content-area">
+      <!-- Dynamic content rendered here -->
+    </div>
+
+    <!-- SCROLL-TO-TOP BUTTON -->
+    <button id="scrollTopBtn" class="scroll-top-btn hidden" title="Back to top">
+      <span>↑</span>
+    </button>
+
+  </main>
+</div>
+
+<!-- MODAL SYSTEM -->
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div id="modalBox" class="modal-box">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon" id="modalIcon"></div>
+        <h2 id="modalTitle" class="modal-title"></h2>
+      </div>
+      <button class="modal-close" id="modalClose" title="Close (Esc)">
+        <span>&times;</span>
+      </button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFooter" class="modal-footer"></div>
+  </div>
+</div>
+
+<!-- CONFIRMATION DIALOG -->
+<div id="confirmDialog" class="confirm-dialog hidden">
+  <div class="confirm-box">
+    <div class="confirm-icon" id="confirmIcon">⚠️</div>
+    <h3 id="confirmTitle" class="confirm-title"></h3>
+    <p id="confirmMessage" class="confirm-message"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+      <button class="btn btn-danger" id="confirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION SYSTEM -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div id="achievePopup" class="achieve-popup hidden">
+  <div class="achieve-popup-glow"></div>
+  <div class="achieve-popup-content">
+    <div class="achieve-popup-stars">✨ ACHIEVEMENT UNLOCKED ✨</div>
+    <span class="achieve-popup-icon" id="achieveIcon"></span>
+    <div class="achieve-popup-name" id="achieveName"></div>
+    <div class="achieve-popup-desc" id="achieveDesc"></div>
+  </div>
+</div>
+
+<!-- FLOATING TIMER WIDGET -->
+<div id="timerFloat" class="timer-float hidden">
+  <div class="timer-float-pulse"></div>
+  <div class="timer-float-content">
+    <div class="tf-left">
+      <div class="tf-status">
+        <span class="tf-dot"></span>
+        <span class="tf-label">Recording</span>
+      </div>
+      <span id="tfName" class="tf-name"></span>
+    </div>
+    <div class="tf-center">
+      <span id="tfTime" class="tf-time">00:00:00</span>
+    </div>
+    <div class="tf-right">
+      <button id="tfPause" class="tf-btn tf-btn-pause" onclick="app.pauseTimer()" title="Pause/Resume">
+        <span>⏸</span>
+      </button>
+      <button id="tfStop" class="tf-btn tf-btn-stop" onclick="app.stopTimer()" title="Stop">
+        <span>⏹</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+<!-- SEARCH RESULTS OVERLAY -->
+<div id="searchResults" class="search-results hidden">
+  <div class="search-results-inner" id="searchResultsInner"></div>
+</div>
+
+<!-- TOOLTIP SYSTEM (global) -->
+<div id="globalTooltip" class="global-tooltip hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
